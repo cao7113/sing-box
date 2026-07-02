@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Sing-Box (Debug & Run)",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/sing-box",
+      "args": [
+        "run",
+        "-c",
+        "${workspaceFolder}/conf/test.json", 
+        // "version"
+      ],
+      "buildFlags": [
+                "-tags=with_gvisor,with_quic,with_dhcp,with_wireguard,with_utls,with_acme,with_clash_api,with_tailscale",
+                "-gcflags=all=-N -l"
+            ],
+      "env": {
+        "GOTOOLCHAIN": "local"
+      },
+      "showLog": true
+    },
+    {
+      "name": "Sing-Box (Run)",
+      "type": "go",
+      "request": "launch",
+      "program": "${workspaceFolder}/cmd/sing-box",
+      "args": [
+        // "run",
+        // "-c",
+        // "${workspaceFolder}/conf/debug.json", 
+        "version"
+      ],
+      "buildFlags": "-tags \"with_gvisor,with_quic,with_dhcp,with_wireguard,with_utls,with_acme,with_clash_api,with_tailscale\" -trimpath",
+      "env": {
+        "GOTOOLCHAIN": "local"
+      },
+      "showLog": true
+    }
+  ]
+}

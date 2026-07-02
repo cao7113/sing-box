@@ -1,0 +1,26 @@
+# https://taskfile.dev/docs/guide
+# https://taskfile.dev/reference/templating/
+version: '3'
+tasks:
+  ## use Makefile first
+  
+  default:
+    sudo ./sing-box run -c conf/test.json
+
+  b: |
+    make build
+    # output ./sing-box
+    
+  t: make test
+
+  setup: |
+    # mise ls-remote go
+    # match .github/workflows/build.yml
+    mise use go@1.25.11
+    # main branch is `testing`
+    # config vscode profile with go profile
+
+  v: go version
+
+  brew.install: |
+    brew install sing-box --HEAD
