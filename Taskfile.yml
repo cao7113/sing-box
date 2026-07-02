@@ -20,7 +20,4 @@ tasks:
     # main branch is `testing`
     # config vscode profile with go profile
 
-  v: go version
-
-  brew.install: |
-    brew install sing-box --HEAD
+  go.v: go version
